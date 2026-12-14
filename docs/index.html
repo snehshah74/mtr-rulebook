@@ -1,0 +1,559 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTR rulebook</title>
+<style>
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:DMM;src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:DMM;src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500}
+:root{--bg:#14181D;--card:#1C2128;--ink:#E7EAED;--ink2:#A3ADB8;--ink3:#78838F;--line:#2C343D;--late:#F0A63A;--hot:#EF6A5B;--ok:#6FB59A;--bar:#3A4550;--ui:DMS,system-ui,sans-serif;--mono:DMM,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--late);outline-offset:2px}
+.page{max-width:1240px;margin:0 auto;padding:24px 24px 56px}
+.top{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
+.title{margin:0;font:700 clamp(26px,3.4vw,38px)/1.05 var(--ui);letter-spacing:-.015em}.title small{display:block;font:400 15px/1.4 var(--ui);color:var(--ink2);letter-spacing:0;margin-top:6px;max-width:46ch}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin-left:auto}.nums div b{display:block;font:500 30px/1.05 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.nums div b.r{color:var(--late)}.nums div span{font-size:13px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}.card h2{margin:0 0 2px;font-size:20px;font-weight:700}.s{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}@media(max-width:960px){.cols{grid-template-columns:1fr}.page{padding:16px 14px 40px}}
+.cols>div{min-width:0}
+.tag{display:inline-block;font:700 11px/1 var(--mono);padding:3px 5px 2px;border-radius:3px;border:1px solid var(--ink3);color:var(--ink2);margin-right:6px;vertical-align:1px}.tag.stat{border-color:var(--hot);color:var(--hot)}.tag.urgent{border-color:var(--late);color:var(--late)}
+.tt{width:100%;border-collapse:collapse;font-size:14.5px}.tt th{text-align:left;font:500 12.5px var(--ui);color:var(--ink3);padding:6px 6px;border-bottom:1px solid var(--ink3)}.tt td{padding:8px 6px;border-bottom:1px solid var(--line)}.tt .n{text-align:right;font:400 13.5px var(--mono);font-variant-numeric:tabular-nums}.tt th.n{text-align:right;font-family:var(--ui)}
+.btn{height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--ink2);background:transparent}.btn.pri{background:var(--late);color:#1A1204;border-color:var(--late);font-weight:700}.btn:disabled{opacity:.5}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input[type=text],input[type=password],input[type=number]{height:38px;border:1px solid var(--ink3);background:#12161A;border-radius:8px;padding:0 10px;min-width:0;flex:1 1 160px}
+.agentmsg{display:none;margin-top:8px;background:#3A1E1B;color:#F6C3BC;padding:8px 12px;border-radius:8px;font-size:14.5px}
+#steps{list-style:none;margin:10px 0 0;padding:0;color:var(--ink2);font-size:14px}#steps li{padding:2px 0 2px 16px;position:relative}#steps li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;background:var(--late);border-radius:50%}
+.lede{max-width:72ch}
+textarea{width:100%;height:120px;border:1px solid var(--ink3);background:#12161A;border-radius:8px;padding:8px 10px;font:400 12.5px/1.45 var(--mono);color:var(--ink);resize:vertical}#spec{font-family:var(--ui);font-size:14px;height:180px}
+.lbl{font-size:13px;color:var(--ink2);margin:10px 0 4px;display:block}
+.gate{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.gate .call{font:700 22px/1 var(--mono);padding:8px 12px;border-radius:8px;border:2px solid var(--hot);color:var(--hot)}.gate .call.go{border-color:var(--ok);color:var(--ok)}.gate p{margin:0;flex:1 1 320px}
+.st{font:700 11px/1 var(--mono);padding:3px 6px 2px;border-radius:3px;border:1px solid var(--ok);color:var(--ok);white-space:nowrap}.st.b{border-color:var(--hot);color:var(--hot)}.st.w{border-color:var(--late);color:var(--late)}
+.tt td{vertical-align:top}.tt td.why{color:var(--ink2);font-size:13.5px}.tt td .fix{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
+.ql{margin:0;padding-left:20px}.ql li{margin:4px 0;font-size:14.5px}.m{color:var(--ink3);font-size:12.5px;margin-left:4px}
+.scroll{overflow-x:auto}.mode{color:var(--ink2);font-size:13.5px;margin:8px 0 0}
+.bar{height:6px;background:var(--bar);border-radius:3px;margin-top:4px}.bar i{display:block;height:6px;border-radius:3px;background:var(--late)}.tt tr.tot td{border-top:1px solid var(--ink3);font-weight:700}.tt td.neg{color:var(--ink2)}.trap{color:var(--late);font-size:12.5px;display:block}.hook{margin:10px 0 0;font-size:15px}.hook b{color:var(--late)}.wd{border-top:1px solid var(--line);padding:10px 0}.wd:first-of-type{border-top:0}.wd h3{margin:0;font-size:15.5px}.wd ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2)}details.conn{margin-top:10px;font-size:14px;color:var(--ink2)}details.conn .row2{margin-top:6px}
+.v{font:700 11px/1 var(--mono);padding:3px 6px 2px;border-radius:3px;border:1px solid var(--ok);color:var(--ok)}.v.r{border-color:var(--hot);color:var(--hot)}.v.g{border-color:var(--ink3);color:var(--ink3)}.tt tr.dis td{background:#2A2418}.ln{font:400 12.5px var(--mono);color:var(--ink3)}
+</style><body><div class="page">
+<div class="top"><h1 class="title">MTR rulebook<small class="lede">For the first week with a new mill certificate review customer. Paste their purchase specification, their orders and a set of certificates their quality team has already called. The agent turns the specification into acceptance rules, each tied to the line that says so; code checks every heat, scores the rules against quality's own calls, writes boundary tests for rules no sample trips, and says whether the rules are ready to configure.</small></h1><div class="nums" id="nums"></div></div>
+<div class="card gate" id="gate"></div>
+<div class="cols"><div>
+ <div class="card"><h2>Three readings against quality's calls</h2><p class="s">Each reading run on every sample heat, then compared with what the quality team actually decided.</p><div class="scroll"><table class="tt" id="cmp"></table></div><p class="hook" id="hook"></p></div>
+ <div class="card"><h2>The rulebook</h2><p class="s">Buyer rules on top of the base specifications, with the orders each covers, the line it comes from and what tests it.</p><div class="scroll"><table class="tt" id="rules"></table></div></div>
+ <div class="card"><h2>Heat by heat</h2><p class="s">Every sample heat with the rules' call, why, and quality's call. Disagreements are shaded and listed first.</p><div class="scroll"><table class="tt" id="heats"></table></div></div>
+ <div class="card"><h2>The specification, line by line</h2><p class="s">How each line was used. A requirement line with no rule, exclusion or question holds the setup.</p><div class="scroll"><table class="tt" id="lines"></table></div></div>
+ </div><div>
+ <div class="card"><h2>Inputs</h2><p class="s">Certificates need a heat or cert_no column, a po column that matches the orders, and any of C, Mn, P, S, Si, Cu, Ni, Cr, Mo, V, Nb, Ti, yield, tensile, strength_unit, hardness, hardness_scale, cvn_temp_c, cvn_avg_j, cert_type, mill and qa_disposition.</p>
+  <label class="lbl" for="spec">Purchase specification, one requirement per line</label><textarea id="spec"></textarea>
+  <label class="lbl" for="orders">Orders CSV (po, service, design_min_temp_f, spec)</label><textarea id="orders" spellcheck="false"></textarea>
+  <label class="lbl" for="certs">Sample certificates CSV</label><textarea id="certs" spellcheck="false"></textarea>
+  <div class="row2" style="margin-top:8px"><input type="password" id="code" placeholder="Access code" aria-label="Access code" autocomplete="off" style="display:none"><button class="btn pri" id="run">Run the checks</button><button class="btn" id="reset">Use the sample</button></div>
+  <div class="agentmsg" id="amsg"></div><p class="mode" id="mode"></p><ul id="steps"></ul>
+  <details class="conn"><summary>Connect an agent backend</summary><div class="row2"><input type="text" id="apiurl" placeholder="https://your-worker.workers.dev" aria-label="Backend address"><button class="btn" id="conbtn">Connect</button></div></details></div>
+ <div class="card"><h2>Settle at kickoff</h2><p class="s">Questions for the quality manager, from the agent's reading and from heats where the rules and quality disagree.</p><ol class="ql" id="qs"></ol><div class="row2" style="margin-top:8px"><button class="btn" id="cpq">Copy questions</button></div></div>
+ <div class="card"><h2>Acceptance tests</h2><p class="s" id="tsum"></p><ul class="ql" id="tests"></ul></div>
+ <div class="card"><h2>What the agent could not back up</h2><p class="s">A limit, scope, mill or line the specification does not support is rejected here and left out.</p><ul class="ql" id="rej"></ul></div>
+ <div class="card"><h2>Downloads</h2><p class="s">The rulebook to configure from, the acceptance tests to agree at kickoff, and every heat's call.</p><div class="row2"><button class="btn" id="dlrb">Rulebook JSON</button><button class="btn" id="dlt">Acceptance tests CSV</button><button class="btn" id="dlh">Heat calls CSV</button></div></div>
+ </div></div>
+<script src="config.js"></script>
+<script>
+const CATALOG=(function(){const module={exports:{}};const exports=module.exports;'use strict';
+// Base specification limits and the fields a rule can name. The limits follow public summaries of ASTM A106 Grade B
+// and API 5L PSL2 X52 (L360N); they are illustrative and must be checked against the licensed standard before use.
+
+// Fields a rule may name. "calc" fields are computed by code from the heat analysis or the tensile test.
+const FIELDS = [
+  { id: 'C', label: 'Carbon', unit: '%' }, { id: 'Mn', label: 'Manganese', unit: '%' }, { id: 'P', label: 'Phosphorus', unit: '%' },
+  { id: 'S', label: 'Sulfur', unit: '%' }, { id: 'Si', label: 'Silicon', unit: '%' }, { id: 'Cu', label: 'Copper', unit: '%' },
+  { id: 'Ni', label: 'Nickel', unit: '%' }, { id: 'Cr', label: 'Chromium', unit: '%' }, { id: 'Mo', label: 'Molybdenum', unit: '%' },
+  { id: 'V', label: 'Vanadium', unit: '%' }, { id: 'Nb', label: 'Niobium', unit: '%' }, { id: 'Ti', label: 'Titanium', unit: '%' },
+  { id: 'yield', label: 'Yield strength', unit: 'MPa' }, { id: 'tensile', label: 'Tensile strength', unit: 'MPa' },
+  { id: 'ce_iiw', label: 'Carbon equivalent CE(IIW)', unit: '', calc: true }, { id: 'pcm', label: 'Carbon equivalent Pcm', unit: '', calc: true },
+  { id: 'yt', label: 'Yield to tensile ratio', unit: '', calc: true }, { id: 'nb_v_ti', label: 'Nb + V + Ti', unit: '%', calc: true },
+  { id: 'cr_cu_mo_ni_v', label: 'Cr + Cu + Mo + Ni + V', unit: '%', calc: true },
+];
+const FIELD = Object.fromEntries(FIELDS.map(f => [f.id, f]));
+
+// Each base check: kind max | min | charpy | ce (CE(IIW) above 0.12% carbon, Pcm at or below).
+const SPECS = [
+  { id: 'A106B', name: 'ASTM A106 Grade B', aliases: ['A106 Grade B', 'A106 Gr B', 'A106 GR.B', 'A106B', 'A106-B', 'A106 B'], checks: [
+    { kind: 'max', field: 'C', value: 0.30 }, { kind: 'min', field: 'Mn', value: 0.29 }, { kind: 'max', field: 'Mn', value: 1.06 },
+    { kind: 'max', field: 'P', value: 0.035 }, { kind: 'max', field: 'S', value: 0.035 }, { kind: 'min', field: 'Si', value: 0.10 },
+    { kind: 'max', field: 'Cr', value: 0.40 }, { kind: 'max', field: 'Cu', value: 0.40 }, { kind: 'max', field: 'Mo', value: 0.15 },
+    { kind: 'max', field: 'Ni', value: 0.40 }, { kind: 'max', field: 'V', value: 0.08 }, { kind: 'max', field: 'cr_cu_mo_ni_v', value: 1.00 },
+    { kind: 'min', field: 'yield', value: 240 }, { kind: 'min', field: 'tensile', value: 415 }] },
+  { id: 'X52PSL2', name: 'API 5L PSL2 X52', aliases: ['5L PSL2 X52', '5L X52 PSL2', 'X52 PSL2', 'PSL2 X52', 'L360N', '5L-X52-PSL2', 'X52N'], checks: [
+    { kind: 'max', field: 'C', value: 0.24 }, { kind: 'max', field: 'Si', value: 0.40 }, { kind: 'max', field: 'Mn', value: 1.40 },
+    { kind: 'max', field: 'P', value: 0.025 }, { kind: 'max', field: 'S', value: 0.015 }, { kind: 'max', field: 'V', value: 0.10 },
+    { kind: 'max', field: 'Nb', value: 0.05 }, { kind: 'max', field: 'Ti', value: 0.04 }, { kind: 'max', field: 'nb_v_ti', value: 0.15 },
+    { kind: 'max', field: 'Cu', value: 0.50 }, { kind: 'max', field: 'Ni', value: 0.30 }, { kind: 'max', field: 'Cr', value: 0.30 }, { kind: 'max', field: 'Mo', value: 0.15 },
+    { kind: 'ce', ce: 0.43, pcm: 0.25 },
+    { kind: 'min', field: 'yield', value: 360 }, { kind: 'max', field: 'yield', value: 530 }, { kind: 'min', field: 'tensile', value: 460 }, { kind: 'max', field: 'tensile', value: 760 },
+    { kind: 'max', field: 'yt', value: 0.93 }, { kind: 'charpy', temp_c: 0, min_j: 27 }] },
+  { id: 'A53B', name: 'ASTM A53 Grade B', aliases: ['A53 Grade B', 'A53 Gr B', 'A53B', 'A53 B'], checks: [
+    { kind: 'max', field: 'C', value: 0.30 }, { kind: 'max', field: 'Mn', value: 1.20 }, { kind: 'max', field: 'P', value: 0.05 }, { kind: 'max', field: 'S', value: 0.045 },
+    { kind: 'max', field: 'Cu', value: 0.40 }, { kind: 'max', field: 'Ni', value: 0.40 }, { kind: 'max', field: 'Cr', value: 0.40 }, { kind: 'max', field: 'Mo', value: 0.15 }, { kind: 'max', field: 'V', value: 0.08 },
+    { kind: 'min', field: 'yield', value: 240 }, { kind: 'min', field: 'tensile', value: 415 }] },
+];
+const SPEC = Object.fromEntries(SPECS.map(s => [s.id, s]));
+const KSI = 6.895;
+
+// Rule kinds the agent may submit.
+const KINDS = ['max', 'min', 'hardness', 'charpy', 'cert_type', 'approved_mills'];
+const APPLIES = ['all', 'sour', 'low_temp'];
+
+module.exports = { FIELDS, FIELD, SPECS, SPEC, KSI, KINDS, APPLIES };
+
+;return module.exports})();
+const SAMPLE=(function(){const module={exports:{}};const exports=module.exports;'use strict';
+// The made-up demo: Redline Midstream Supply, a pipe distributor, sends its purchase specification, ten purchase orders
+// and 46 mill certificates its quality team has already dispositioned. Mill names are invented. Certificates are
+// generated from a fixed seed with a few heats edited on purpose; the comments at PLANT say what each edit tests.
+
+const SPEC = [
+  'Purchase specification PS-014 revision 6 for seamless line pipe and process pipe, effective 2026-09-01. It covers every purchase order placed with a mill.',
+  'Pipe is ordered dual certified to ASTM A106 Grade B and API 5L PSL2 X52 unless the order says otherwise, and every heat must meet both.',
+  'Carbon equivalent CE(IIW) shall not exceed 0.40 on the heat analysis.',
+  'Carbon shall not exceed 0.22% on the heat analysis.',
+  'The yield to tensile ratio shall not exceed 0.90.',
+  'Niobium plus vanadium plus titanium shall not exceed 0.15% combined.',
+  'On orders marked sour service, hardness shall not exceed 22 HRC (250 HV10) anywhere tested, per NACE MR0175 / ISO 15156-2.',
+  'On orders marked sour service, sulfur shall not exceed 0.008%.',
+  'On orders with a design minimum temperature below -20 F, Charpy impact tests are required at -50 F (-46 C) with a minimum average of 27 J, full size.',
+  'Certificates must be EN 10204 type 3.1 or 3.2. Type 2.2 certificates are not accepted.',
+  'Pipe is accepted only from mills on the approved list: Calder Seamless, Gulfmark Tube, Brightwater Pipe Works, Northline Steel.',
+  'The 0.20% maximum on copper in revision 5 was withdrawn in revision 6 and no longer applies.',
+  'A phosphorus maximum of 0.020% may be applied where agreed with the mill at order entry.',
+  'Mills may report strength in ksi or MPa; 1 ksi = 6.895 MPa.',
+  'Elongation and hydrostatic testing follow the base specification, with no additional requirement.',
+  'Send questions on this specification to the quality manager.',
+].join('\n');
+
+const MILLS = { cal: ['Calder Seamless', 'MPa', 'ASTM A106 Gr B / API 5L X52 PSL2'], gulf: ['Gulfmark Tube', 'ksi', 'A106 GR.B / 5L PSL2 X52'], bri: ['Brightwater Pipe Works', 'MPa', 'ASTM A106 Grade B, API 5L PSL2 X52'], nor: ['Northline Steel', 'ksi', 'A106B / X52N PSL2'], kes: ['Kestrel Tube', 'MPa', 'ASTM A106 B / API 5L X52 PSL2'] };
+// po, job, service, design minimum temperature (F), spec ordered, mill, heats
+const ORDERS_ROWS = [
+  ['4500-1101', 'Permian gathering loop', 'sweet', 20, 'dual', 'gulf', 5],
+  ['4500-1102', 'Delaware sour gas tie-in', 'sour', 20, 'dual', 'cal', 5],
+  ['4500-1103', 'North Dakota compressor station', 'sweet', -40, 'dual', 'nor', 5],
+  ['4500-1104', 'Alberta sour header', 'sour', -30, 'dual', 'bri', 5],
+  ['4500-1105', 'Refinery utility rack', 'sweet', 40, 'A106B', 'gulf', 4],
+  ['4500-1106', 'Eagle Ford flowlines', 'sweet', 20, 'dual', 'kes', 2],
+  ['4500-1107', 'Haynesville sour lateral', 'sour', 10, 'dual', 'cal', 5],
+  ['4500-1108', 'Marcellus meter run', 'sweet', 0, 'dual', 'bri', 5],
+  ['4500-1109', 'Wyoming plant inlet', 'sweet', -25, 'dual', 'gulf', 5],
+  ['4500-1110', 'Gulf Coast sour line', 'sour', 20, 'dual', 'nor', 5],
+];
+const ORDERS = 'po,project,service,design_min_temp_f,spec\n' + ORDERS_ROWS.map(o => [o[0], o[1], o[2], o[3], o[4]].join(',')).join('\n') + '\n';
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const r = rng(20261214); const u = (a, b, d) => +(a + (b - a) * r()).toFixed(d);
+
+// Edits by po index and heat index. Each says what it tests.
+const PLANT = {
+  '0.1': { C: 0.19, Mn: 1.05, Cr: 0.12, Mo: 0.03, V: 0.04, Ni: 0.08, Cu: 0.18 },  // CE(IIW) 0.42: passes the base 0.43, fails the buyer's 0.40
+  '0.2': { Cu: 0.26 },                                         // copper over the withdrawn 0.20 limit: fine
+  '0.3': { P: 0.022 },                                         // phosphorus over the "where agreed" 0.020, not agreed on this order: fine
+  '1.1': { hardness: 23 },                                     // sour: 23 HRC over 22
+  '1.2': { S: 0.011 },                                         // sour: sulfur over 0.008, under the base 0.015
+  '1.3': { hardness: '', hardness_scale: '' },                 // sour: no hardness on the certificate
+  '2.1': { cvn_temp_c: 0, cvn_avg_j: 95 },                     // low temperature order tested only at 0 C
+  '2.2': { cvn_avg_j: 22 },                                    // low temperature order: 22 J at -46 C
+  '2.3': { yield: 72.0, tensile: 78.3 },                       // yield to tensile 0.92: under the base 0.93, over 0.90
+  '3.1': { hardness: 262, hardness_scale: 'HV10' },            // sour, reported in Vickers: 262 HV10 over 250
+  '3.2': { cvn_temp_c: -29, cvn_avg_j: 45 },                   // tested at -29 C (-20 F), not -46 C
+  '3.3': { Cu: 0.24 },                                         // copper over the withdrawn limit: fine
+  '4.1': { C: 0.23, Mn: 0.80 },                                // carbon 0.23 over the buyer's 0.22, under A106's 0.30
+  '4.2': { Si: 0.08 },                                         // silicon under A106's 0.10 minimum: the base check catches it
+  '4.3': { cert_type: 'EN 10204 2.2' },                        // type 2.2 certificate
+  '6.1': { yield: 470, tensile: 515 },                         // yield to tensile 0.91
+  '6.2': { S: 0.009 },                                         // sour: sulfur 0.009
+  '6.3': { Cu: 0.29 },                                         // copper over the withdrawn limit: fine
+  '7.1': { specs: 'ASTM A106 Grade B', S: 0.020, yield: 290, tensile: 450 }, // dual order, certified to A106 only, fails X52
+  '7.2': { C: 0.23, Mn: 0.85 },                                // carbon over 0.22
+  '7.3': { S: 0.012 },                                         // sulfur 0.012 on a sweet order: fine
+  '8.1': { tensile: 66.0, yield: 52.5 },                       // 66.0 ksi = 455 MPa, under X52's 460
+  '8.2': { C: 0.19, Mn: 1.04, Cr: 0.10, Mo: 0.02, V: 0.04, Ni: 0.06, Cu: 0.14 }, // CE(IIW) 0.41
+  '9.1': { P: 0.022 },                                         // phosphorus 0.022, and on this order 0.020 was agreed: QA rejected it
+  '9.2': { Cu: 0.21 },                                         // copper over the withdrawn limit: fine
+  '9.3': { C: 0.19, Mn: 1.05, Cr: 0.11, Mo: 0.02, V: 0.04, Ni: 0.07, Cu: 0.16 }, // CE(IIW) 0.41
+};
+// What the buyer's quality team decided on each heat. Everything planted above is a reject unless marked fine.
+const QA_ACCEPT = new Set(['0.2', '0.3', '3.3', '6.3', '7.3', '9.2']);
+
+const COLS = ['cert_no', 'mill', 'po', 'heat', 'specs', 'cert_type', 'C', 'Mn', 'P', 'S', 'Si', 'Cu', 'Ni', 'Cr', 'Mo', 'V', 'Nb', 'Ti', 'yield', 'tensile', 'strength_unit', 'hardness', 'hardness_scale', 'cvn_temp_c', 'cvn_avg_j', 'qa_disposition'];
+const certs = [];
+ORDERS_ROWS.forEach((o, oi) => {
+  const [mill, unit, specs] = MILLS[o[5]], sour = o[2] === 'sour', cold = o[3] < -20;
+  for (let h = 0; h < o[6]; h++) {
+    const ys = u(385, 440, 0), ts = Math.round(ys / u(0.76, 0.85, 3));
+    const c = { cert_no: (o[5].toUpperCase() + '-' + (2600 + oi * 10 + h)), mill, po: o[0], heat: (o[5][0].toUpperCase() + (71400 + oi * 37 + h * 3)), specs: o[4] === 'A106B' ? 'ASTM A106 Gr B' : specs, cert_type: h === 4 && oi === 2 ? 'EN 10204 3.2' : 'EN 10204 3.1',
+      C: u(0.14, 0.18, 2), Mn: u(0.92, 1.02, 2), P: u(0.008, 0.016, 3), S: u(0.002, 0.006, 3), Si: u(0.20, 0.30, 2), Cu: u(0.05, 0.15, 2), Ni: u(0.03, 0.08, 2), Cr: u(0.03, 0.09, 2), Mo: u(0.005, 0.02, 3), V: u(0.02, 0.045, 3), Nb: u(0.010, 0.030, 3), Ti: u(0.002, 0.015, 3),
+      yield: unit === 'ksi' ? +(ys / 6.895).toFixed(1) : ys, tensile: unit === 'ksi' ? +(ts / 6.895).toFixed(1) : ts, strength_unit: unit,
+      hardness: sour ? u(15, 19, 0) : '', hardness_scale: sour ? 'HRC' : '', cvn_temp_c: o[4] === 'A106B' ? '' : cold ? -46 : 0, cvn_avg_j: o[4] === 'A106B' ? '' : cold ? u(48, 90, 0) : u(70, 130, 0) };
+    const p = PLANT[oi + '.' + h]; if (p) Object.assign(c, p);
+    c.qa_disposition = (p && !QA_ACCEPT.has(oi + '.' + h)) || o[5] === 'kes' ? 'reject' : 'accept';
+    certs.push(c);
+  }
+});
+const q = v => /[",]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+const CERTS = COLS.join(',') + '\n' + certs.map(c => COLS.map(k => q(c[k])).join(',')).join('\n') + '\n';
+
+// The reading a careful engineer would make of SPEC. Used for the sample when no model key is set, and by the tests.
+const READING = {
+  base_specs: [{ spec: 'A106B', line: 2 }, { spec: 'X52PSL2', line: 2 }],
+  rules: [
+    { kind: 'max', field: 'ce_iiw', value: 0.40, applies: 'all', line: 3 },
+    { kind: 'max', field: 'C', value: 0.22, applies: 'all', line: 4 },
+    { kind: 'max', field: 'yt', value: 0.90, applies: 'all', line: 5 },
+    { kind: 'max', field: 'nb_v_ti', value: 0.15, applies: 'all', line: 6 },
+    { kind: 'hardness', hrc: 22, hv: 250, applies: 'sour', line: 7 },
+    { kind: 'max', field: 'S', value: 0.008, applies: 'sour', line: 8 },
+    { kind: 'charpy', temp_c: -46, min_j: 27, applies: 'low_temp', below_f: -20, line: 9 },
+    { kind: 'cert_type', accepted: ['3.1', '3.2'], applies: 'all', line: 10 },
+    { kind: 'approved_mills', mills: ['Calder Seamless', 'Gulfmark Tube', 'Brightwater Pipe Works', 'Northline Steel'], applies: 'all', line: 11 },
+  ],
+  excluded: [{ line: 12, why: 'The copper limit was withdrawn in revision 6.' }],
+  questions: [
+    { question: 'Which orders were placed with the 0.020% phosphorus maximum agreed with the mill, and where is that written on the order?', line: 13 },
+    { question: 'Line 9 gives -50 F and -46 C, and -50 F is -45.6 C. Should a Charpy test run at -45 C be accepted?', line: 9 },
+  ],
+  assumptions: [{ text: 'An order whose spec column names one specification is checked to that specification only, as line 2 allows.', line: 2 }],
+  summary: 'Nine buyer rules on top of both base specifications, with the copper limit left out as withdrawn and the phosphorus limit held as a question.',
+};
+
+module.exports = { SPEC, ORDERS, CERTS, READING, COLS };
+
+;return module.exports})();
+const DOMAIN=(function(){const module={exports:{}};const exports=module.exports;const require=function(p){return /catalog/.test(p)?CATALOG:SAMPLE};'use strict';
+// Everything numeric happens here, in code: unit conversion, carbon equivalents, ratios, rounding, every check on every
+// heat, the agreement with the quality team's past calls, the boundary tests and the readiness call. The model only
+// proposes which rules a purchase specification states; validate() keeps a rule only when its cited line says so.
+const C = require('./catalog'); const S = require('./sample');
+
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false; const s = String(text || '').replace(/\r\n?/g, '\n');
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; continue; }
+    if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; } else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim() !== ''));
+}
+const num = v => { const s = String(v == null ? '' : v).replace(/[%,\s]/g, ''); if (s === '' || !/^-?\d*\.?\d+$/.test(s)) return null; return +s; };
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9.]+/g, ' ').trim();
+const decs = v => { const s = String(v); const i = s.indexOf('.'); return i < 0 ? 0 : s.length - i - 1; };
+// Numbers written in a line, with the decimals as written (0.40 keeps two).
+const numbersIn = t => (String(t).match(/-?\d+(?:\.\d+)?/g) || []).map(x => ({ value: +x, dp: decs(x), raw: x }));
+const findNum = (t, v) => numbersIn(t).find(n => Math.abs(n.value - v) < 1e-9);
+const round = (v, dp) => Math.round(v * Math.pow(10, dp) + 1e-9) / Math.pow(10, dp);
+const uniq = a => [...new Set(a)];
+// One line per failure; where a buyer rule and a base check fail the same way, keep the buyer's line number.
+const why = fails => { const m = new Map(); fails.forEach(f => { const ln = f.source === 'buyer' && f.line ? f.line : null; if (!m.has(f.reason) || ln) m.set(f.reason, ln || m.get(f.reason) || null); }); return [...m].map(([r, l]) => r + (l ? ' (line ' + l + ')' : '')); };
+const fmt = (v, dp) => v == null ? 'n/a' : (+v).toFixed(dp);
+
+const ELEMENTS = ['C', 'Mn', 'P', 'S', 'Si', 'Cu', 'Ni', 'Cr', 'Mo', 'V', 'Nb', 'Ti'];
+const ALIAS = { cert: 'cert_no', certificate: 'cert_no', 'cert no': 'cert_no', 'certificate no': 'cert_no', 'heat no': 'heat', 'heat number': 'heat', spec: 'specs', specification: 'specs', specifications: 'specs',
+  'certificate type': 'cert_type', type: 'cert_type', ys: 'yield', 'yield strength': 'yield', uts: 'tensile', 'tensile strength': 'tensile', unit: 'strength_unit', units: 'strength_unit',
+  scale: 'hardness_scale', 'cvn temp': 'cvn_temp_c', 'cvn temp c': 'cvn_temp_c', cvn: 'cvn_avg_j', 'cvn avg': 'cvn_avg_j', 'charpy avg j': 'cvn_avg_j', qa: 'qa_disposition', disposition: 'qa_disposition', 'qa disposition': 'qa_disposition' };
+function colKey(h) {
+  const raw = String(h).trim(); const el = ELEMENTS.find(e => e.toLowerCase() === raw.toLowerCase()); if (el) return el;
+  const n = norm(raw).replace(/\./g, ''); return ALIAS[n] || n.replace(/ /g, '_');
+}
+const specsIn = text => { const t = ' ' + norm(text) + ' '; return C.SPECS.filter(s => s.aliases.some(a => t.includes(' ' + norm(a) + ' '))).map(s => s.id); };
+
+function prepare(body) {
+  body = body || {};
+  const has = k => body[k] != null && String(body[k]).trim() !== '';
+  const own = has('certs') || has('spec') || has('orders');
+  const specText = has('spec') ? body.spec : own ? '' : S.SPEC, ordersText = has('orders') ? body.orders : own ? '' : S.ORDERS, certsText = has('certs') ? body.certs : own ? '' : S.CERTS;
+  const isSample = String(specText).trim() === S.SPEC.trim() && String(ordersText).trim() === S.ORDERS.trim() && String(certsText).trim() === S.CERTS.trim();
+  const lines = String(specText).split(/\r?\n/).map(t => t.trim().replace(/^\d{1,2}[.)]\s+/, '')).filter(Boolean).slice(0, 120).map((text, i) => ({ line: i + 1, text: text.slice(0, 500) }));
+  if (!lines.length) return { error: 'Paste the purchase specification, one requirement per line.' };
+  const og = parseCSV(ordersText), oh = (og[0] || []).map(colKey), orders = {};
+  og.slice(1).forEach(r => { const o = Object.fromEntries(oh.map((k, i) => [k, String(r[i] == null ? '' : r[i]).trim()])); if (!o.po) return;
+    const spRaw = o.specs || o.spec || '', sp = norm(spRaw); orders[o.po] = { po: o.po, project: o.project || '', sour: /sour/i.test(o.service || ''), service: o.service || '', temp_f: num(o.design_min_temp_f != null ? o.design_min_temp_f : o.design_min_temp), spec: !sp || /dual|default|both/.test(sp) ? null : (specsIn(spRaw)[0] || null), spec_raw: spRaw }; });
+  const cg = parseCSV(certsText); if (cg.length < 2) return { error: 'The certificates need a header row and at least one heat.' };
+  if (cg.length > 5001) return { error: 'Send up to 5,000 heats at a time.' };
+  const ch = cg[0].map(colKey);
+  if (!ch.includes('heat') && !ch.includes('cert_no')) return { error: 'The certificate table needs a heat or cert_no column.' };
+  const certs = cg.slice(1).map((r, i) => {
+    const g = Object.fromEntries(ch.map((k, j) => [k, String(r[j] == null ? '' : r[j]).trim()]));
+    let unit = /ksi/i.test(g.strength_unit) ? 'ksi' : /psi/i.test(g.strength_unit) ? 'psi' : /mpa/i.test(g.strength_unit) ? 'MPa' : '';
+    const ys = num(g.yield), ts = num(g.tensile); if (!unit && ts != null) unit = ts < 250 ? 'ksi' : ts > 10000 ? 'psi' : 'MPa';
+    const mpa = v => v == null ? null : unit === 'ksi' ? v * C.KSI : unit === 'psi' ? v * C.KSI / 1000 : v;
+    const qa = /rej|fail|hold|nc/i.test(g.qa_disposition) ? 'reject' : /acc|pass|ok|release/i.test(g.qa_disposition) ? 'accept' : null;
+    const ct = (String(g.cert_type || '').match(/\d\.\d/) || [''])[0];
+    return { i, cert_no: g.cert_no || ('row ' + (i + 2)), mill: g.mill || '', po: g.po || '', heat: g.heat || '', specs_raw: g.specs || '', claimed: specsIn(g.specs), cert_type: ct, cert_type_raw: g.cert_type || '',
+      chem: Object.fromEntries(ELEMENTS.map(e => [e, num(g[e])])), yield: mpa(ys), tensile: mpa(ts), unit, yield_raw: ys, tensile_raw: ts,
+      hardness: num(g.hardness), scale: String(g.hardness_scale || (num(g.hardness) != null ? 'HRC' : '')).toUpperCase().replace(/\s/g, ''), cvn_temp: num(g.cvn_temp_c), cvn_j: num(g.cvn_avg_j), qa, order: orders[g.po] || null };
+  });
+  return { ctx: { lines, orders, certs, isSample } };
+}
+
+// A value for a field on one heat, in MPa and weight percent. Overrides let a boundary test set any field.
+function metric(c, f, ov) {
+  if (ov && ov[f] != null) return ov[f];
+  const e = k => (ov && ov[k] != null) ? ov[k] : c.chem[k];
+  const all = ks => ks.every(k => e(k) != null);
+  if (ELEMENTS.includes(f)) return e(f);
+  if (f === 'yield') return c.yield; if (f === 'tensile') return c.tensile;
+  if (f === 'yt') return c.yield != null && c.tensile ? c.yield / c.tensile : null;
+  if (f === 'ce_iiw') return all(['C', 'Mn', 'Cr', 'Mo', 'V', 'Ni', 'Cu']) ? e('C') + e('Mn') / 6 + (e('Cr') + e('Mo') + e('V')) / 5 + (e('Ni') + e('Cu')) / 15 : null;
+  if (f === 'pcm') return all(['C', 'Si', 'Mn', 'Cu', 'Ni', 'Cr', 'Mo', 'V']) ? e('C') + e('Si') / 30 + e('Mn') / 20 + e('Cu') / 20 + e('Ni') / 60 + e('Cr') / 20 + e('Mo') / 15 + e('V') / 10 : null;
+  if (f === 'nb_v_ti') return all(['Nb', 'V', 'Ti']) ? e('Nb') + e('V') + e('Ti') : null;
+  if (f === 'cr_cu_mo_ni_v') return all(['Cr', 'Cu', 'Mo', 'Ni', 'V']) ? e('Cr') + e('Cu') + e('Mo') + e('Ni') + e('V') : null;
+  return null;
+}
+const dpFor = (f, v) => (f === 'yield' || f === 'tensile') ? 0 : Math.max(2, decs(v));
+const lab = f => (C.FIELD[f] || { label: f }).label;
+const unitOf = f => { const u = (C.FIELD[f] || {}).unit; return u === '%' ? '%' : u ? ' ' + u : ''; };
+
+// One check of one heat. Returns { ok, missing, value text, reason }.
+function runCheck(k, c, ov) {
+  const o = ov || {};
+  if (k.kind === 'max' || k.kind === 'min') {
+    const v = metric(c, k.field, o); const dp = k.dp != null ? k.dp : dpFor(k.field, k.value);
+    if (v == null) return { ok: false, missing: true, reason: lab(k.field) + ' not reported' };
+    const rv = round(v, dp), ok = k.kind === 'max' ? rv <= k.value : rv >= k.value;
+    return { ok, value: fmt(rv, dp), reason: ok ? '' : lab(k.field) + ' ' + fmt(rv, dp) + unitOf(k.field) + (k.kind === 'max' ? ' over ' : ' under ') + fmt(k.value, dp) + unitOf(k.field) };
+  }
+  if (k.kind === 'ce') { const low = (metric(c, 'C', o) || 0) <= 0.12; return runCheck({ kind: 'max', field: low ? 'pcm' : 'ce_iiw', value: low ? k.pcm : k.ce, dp: 2 }, c, o); }
+  if (k.kind === 'hardness') {
+    const h = o.hardness != null ? o.hardness : c.hardness, sc = o.scale || c.scale;
+    if (h == null) return { ok: false, missing: true, reason: 'Hardness not reported' };
+    const lim = /^HRC/.test(sc) ? k.hrc : /^HV/.test(sc) ? k.hv : null;
+    if (lim == null) return { ok: false, missing: true, reason: 'Hardness reported in ' + (sc || 'an unknown scale') + ', which the rule does not give a limit for' };
+    return { ok: h <= lim, value: h + ' ' + sc, reason: h <= lim ? '' : 'Hardness ' + h + ' ' + sc + ' over ' + lim };
+  }
+  if (k.kind === 'charpy') {
+    const t = o.cvn_temp != null ? o.cvn_temp : c.cvn_temp, j = o.cvn_j != null ? o.cvn_j : c.cvn_j;
+    if (t == null || j == null) return { ok: false, missing: true, reason: 'No Charpy result' };
+    if (t > k.temp_c) return { ok: false, value: j + ' J at ' + t + ' C', reason: 'Charpy tested at ' + t + ' C, needs ' + k.temp_c + ' C or colder' };
+    return { ok: j >= k.min_j, value: j + ' J at ' + t + ' C', reason: j >= k.min_j ? '' : 'Charpy average ' + j + ' J under ' + k.min_j + ' J' };
+  }
+  if (k.kind === 'cert_type') { const t = o.cert_type || c.cert_type; return { ok: k.accepted.includes(t), value: t || 'none', reason: k.accepted.includes(t) ? '' : 'Certificate type ' + (t || 'not stated') + ' not accepted' }; }
+  if (k.kind === 'approved_mills') { const m = norm(o.mill || c.mill); const ok = k.mills.some(x => norm(x) === m); return { ok, value: o.mill || c.mill, reason: ok ? '' : (o.mill || c.mill || 'The mill') + ' is not on the approved list' }; }
+  return { ok: false, missing: true, reason: 'Unknown check' };
+}
+
+function baseChecks(specId) {
+  const s = C.SPEC[specId]; return s.checks.map(k => Object.assign({}, k, { id: s.id + ' ' + (k.kind === 'ce' ? 'CE' : k.kind === 'charpy' ? 'Charpy' : k.field + ' ' + k.kind), source: 'base', spec: s.id, label: s.name + ': ' + checkLabel(k) }));
+}
+function checkLabel(k) {
+  if (k.kind === 'max' || k.kind === 'min') return lab(k.field) + (k.kind === 'max' ? ' at most ' : ' at least ') + fmt(k.value, k.dp != null ? k.dp : dpFor(k.field, k.value)) + unitOf(k.field);
+  if (k.kind === 'ce') return 'CE(IIW) at most ' + k.ce.toFixed(2) + ', or Pcm at most ' + k.pcm.toFixed(2) + ' at 0.12% carbon or less';
+  if (k.kind === 'hardness') return 'Hardness at most ' + [k.hrc != null ? k.hrc + ' HRC' : '', k.hv != null ? k.hv + ' HV10' : ''].filter(Boolean).join(' / ');
+  if (k.kind === 'charpy') return 'Charpy average at least ' + k.min_j + ' J at ' + k.temp_c + ' C or colder';
+  if (k.kind === 'cert_type') return 'Certificate type ' + k.accepted.join(' or ');
+  if (k.kind === 'approved_mills') return 'Mill on the approved list (' + k.mills.length + ')';
+  return k.kind;
+}
+const appliesLabel = r => r.applies === 'sour' ? 'sour service orders' : r.applies === 'low_temp' ? 'orders designed below ' + r.below_f + ' F' : 'every order';
+function applies(r, c) { if (r.applies === 'sour') return !!(c.order && c.order.sour); if (r.applies === 'low_temp') return !!(c.order && c.order.temp_f != null && c.order.temp_f < r.below_f); return true; }
+
+// Checks one heat against a rule set. set.base: 'claimed' (the specs printed on the certificate) or a list of spec ids.
+function evaluate(c, set, ov) {
+  const specs = set.base === 'claimed' ? c.claimed : (c.order && c.order.spec ? [c.order.spec] : set.base);
+  const checks = specs.flatMap(baseChecks).concat(set.rules.filter(r => applies(r, c)));
+  const res = checks.map(k => Object.assign({ id: k.id, source: k.source || 'buyer', line: k.line }, runCheck(k, c, ov)));
+  const fails = res.filter(x => !x.ok);
+  return { verdict: fails.length ? 'reject' : 'accept', fails, specs, checked: res.length };
+}
+
+// ---- Reading the specification ----
+const NEG = /withdrawn|no longer appl|do(?:es)? not apply|no additional requirement|not required/i;
+const TENT = /where agreed|if agreed|by agreement|when agreed|may be applied|at the buyer's option/i;
+const SOUR = /\bsour\b/i, COLD = /design minimum temperature|minimum design temperature|below\s+-?\d+\s*°?\s*F\b/i;
+const REQ = /\b(shall|must|maximum|minimum|max|min|not exceed|required|only|not accepted)\b/i;
+const WORDS = { C: /\bcarbon\b(?!\s+equivalent)/i, Mn: /manganese/i, P: /phosphorus/i, S: /sulfur|sulphur/i, Si: /silicon/i, Cu: /copper/i, Ni: /nickel/i, Cr: /chromium/i, Mo: /molybdenum/i, V: /vanadium/i, Nb: /niobium|columbium/i, Ti: /titanium/i,
+  yield: /yield/i, tensile: /tensile/i, ce_iiw: /CE\s*\(?IIW|carbon equivalent/i, pcm: /pcm/i, yt: /yield\s*(to|\/)\s*tensile|Y\s*\/\s*T/i, nb_v_ti: /(niobium|nb).*(vanadium|\bv\b).*(titanium|ti)/i, cr_cu_mo_ni_v: /chromium.*copper.*molybdenum/i };
+
+function validate(ctx, plan) {
+  plan = plan || {}; const rej = [], rules = [], base = [], excluded = [], questions = [], assumptions = [];
+  const L = n => ctx.lines.find(l => l.line === +n);
+  (plan.base_specs || []).forEach(b => {
+    const l = L(b.line), s = C.SPEC[b.spec];
+    if (!s) return rej.push({ what: 'Base specification ' + b.spec, why: 'Not in the specification library.' });
+    if (!l) return rej.push({ what: s.name, why: 'Cites no line of the specification.' });
+    if (!specsIn(l.text).includes(s.id)) return rej.push({ what: s.name, why: 'Line ' + l.line + ' does not name it.' });
+    if (!base.find(x => x.spec === s.id)) base.push({ spec: s.id, name: s.name, line: l.line });
+  });
+  (plan.rules || []).forEach(p => {
+    const l = L(p.line), r = Object.assign({}, p, { applies: p.applies || 'all' }); const what = checkLabelSafe(r);
+    const no = why => rej.push({ what, why, line: l ? l.line : null });
+    if (!l) return no('Cites no line of the specification.');
+    if (!C.KINDS.includes(r.kind)) return no('Unknown rule kind.');
+    if (!C.APPLIES.includes(r.applies)) return no('Unknown scope ' + r.applies + '.');
+    if (NEG.test(l.text)) return no('Line ' + l.line + ' says this no longer applies.');
+    if (TENT.test(l.text)) return no('Line ' + l.line + ' makes this depend on an agreement the orders do not show. Ask instead.');
+    if (SOUR.test(l.text) && r.applies !== 'sour') return no('Line ' + l.line + ' limits this to sour service orders.');
+    if (r.applies === 'sour' && !SOUR.test(l.text)) return no('Line ' + l.line + ' does not limit this to sour service.');
+    if (COLD.test(l.text) && r.applies !== 'low_temp') return no('Line ' + l.line + ' limits this to low temperature orders.');
+    if (r.applies === 'low_temp') { if (r.below_f == null || !findNum(l.text, +r.below_f) || !COLD.test(l.text)) return no('Line ' + l.line + ' does not give that design temperature.'); r.below_f = +r.below_f; }
+    if (r.kind === 'max' || r.kind === 'min') {
+      if (!C.FIELD[r.field]) return no('Unknown field ' + r.field + '.');
+      if (!WORDS[r.field] || !WORDS[r.field].test(l.text)) return no('Line ' + l.line + ' is not about ' + lab(r.field).toLowerCase() + '.');
+      const n = findNum(l.text, +r.value); if (!n) return no('Line ' + l.line + ' does not state ' + r.value + '.');
+      r.value = +r.value; r.dp = Math.max(n.dp, (r.field === 'yield' || r.field === 'tensile') ? 0 : 2);
+    } else if (r.kind === 'hardness') {
+      if (!/hardness/i.test(l.text)) return no('Line ' + l.line + ' is not about hardness.');
+      if (r.hrc == null && r.hv == null) return no('No hardness limit given.');
+      if ((r.hrc != null && !findNum(l.text, +r.hrc)) || (r.hv != null && !findNum(l.text, +r.hv))) return no('Line ' + l.line + ' does not state that hardness limit.');
+      r.hrc = r.hrc != null ? +r.hrc : null; r.hv = r.hv != null ? +r.hv : null;
+    } else if (r.kind === 'charpy') {
+      if (!/charpy|impact/i.test(l.text)) return no('Line ' + l.line + ' is not about impact testing.');
+      if (r.temp_c == null && r.temp_f != null) r.temp_c = Math.round((r.temp_f - 32) * 5 / 9);
+      const tOk = (r.temp_c != null && findNum(l.text, +r.temp_c)) || (r.temp_f != null && findNum(l.text, +r.temp_f));
+      if (!tOk) return no('Line ' + l.line + ' does not state that test temperature.');
+      if (r.min_j == null || !findNum(l.text, +r.min_j)) return no('Line ' + l.line + ' does not state that energy.');
+      r.temp_c = +r.temp_c; r.min_j = +r.min_j;
+    } else if (r.kind === 'cert_type') {
+      const acc = (r.accepted || []).map(String).filter(x => /^\d\.\d$/.test(x));
+      if (!acc.length) return no('No certificate types given.');
+      const bad = acc.filter(x => !findNum(l.text, +x) || new RegExp(x.replace('.', '\\.') + '[^.]*\\bnot accepted').test(l.text) || new RegExp(x.replace('.', '\\.') + '[^.]*\\b(?:are|is) rejected').test(l.text));
+      if (bad.length) return no('Line ' + l.line + ' does not accept type ' + bad.join(', ') + '.');
+      r.accepted = acc;
+    } else if (r.kind === 'approved_mills') {
+      if (!/approved|only from|accepted only/i.test(l.text)) return no('Line ' + l.line + ' is not an approved mill list.');
+      const ms = (r.mills || []).map(String).filter(Boolean), miss = ms.filter(m => !norm(l.text).includes(norm(m)));
+      if (!ms.length) return no('No mills given.'); if (miss.length) return no('Line ' + l.line + ' does not list ' + miss.join(', ') + '.');
+      r.mills = ms;
+    }
+    r.line = l.line; r.source = 'buyer'; r.id = 'R' + (rules.length + 1); r.label = checkLabel(r); r.applies_label = appliesLabel(r);
+    ['raw', 'why'].forEach(k => delete r[k]); rules.push(r);
+  });
+  (plan.excluded || []).forEach(x => { const l = L(x.line); if (!l) return rej.push({ what: 'Leaving out a line', why: 'Cites no line.' });
+    if (!NEG.test(l.text)) return rej.push({ what: 'Leaving out line ' + l.line, why: 'The line states a requirement. Encode it or ask about it.', line: l.line });
+    excluded.push({ line: l.line, why: String(x.why || '').slice(0, 300) }); });
+  (plan.questions || []).forEach(q => { const t = String(q.question || q.text || '').trim(); if (!t) return; const l = q.line != null ? L(q.line) : null; if (q.line != null && !l) return rej.push({ what: 'Question', why: 'Cites a line that does not exist.' }); questions.push({ question: t.slice(0, 400), line: l ? l.line : null, from: 'agent' }); });
+  (plan.assumptions || []).forEach(a => { const t = String(typeof a === 'string' ? a : a.text || '').trim(); if (t) assumptions.push(t.slice(0, 300)); });
+  return { base, rules, excluded, questions, assumptions, rejected: rej, summary: plan.summary ? String(plan.summary).slice(0, 400) : '' };
+}
+function checkLabelSafe(r) { try { return checkLabel(r); } catch (e) { return String(r.kind); } }
+
+// A keyword reader: a field name and the first number after it on each line, applied to every order. This is what a
+// plain rules engine gets from the text, and the page shows it against the agent's reading.
+function readKeyword(ctx) {
+  const base = [], rules = [];
+  ctx.lines.forEach(l => {
+    const t = l.text; specsIn(t).forEach(s => base.push({ spec: s, line: l.line }));
+    if (/charpy|impact/i.test(t)) { const tc = t.match(/(-?\d+)\s*°?\s*C\b/), j = t.match(/(\d+)\s*J\b/); if (tc && j) rules.push({ kind: 'charpy', temp_c: +tc[1], min_j: +j[1], applies: 'all', line: l.line }); return; }
+    if (/hardness/i.test(t)) { const hr = t.match(/(\d+)\s*HRC/i), hv = t.match(/(\d+)\s*HV/i); if (hr || hv) rules.push({ kind: 'hardness', hrc: hr ? +hr[1] : null, hv: hv ? +hv[1] : null, applies: 'all', line: l.line }); return; }
+    if (/approved list|only from|accepted only/i.test(t) && t.includes(':')) { rules.push({ kind: 'approved_mills', mills: t.split(':').slice(1).join(':').replace(/\.$/, '').split(/,|\band\b/).map(s => s.trim()).filter(Boolean), applies: 'all', line: l.line }); return; }
+    if (/10204|certificate/i.test(t) && /type/i.test(t)) { const acc = (t.match(/\b\d\.\d\b/g) || []); if (acc.length) rules.push({ kind: 'cert_type', accepted: acc, applies: 'all', line: l.line }); return; }
+    if (!/not exceed|maximum|\bmax\b|at most/i.test(t)) return;
+    const f = ['ce_iiw', 'yt', 'nb_v_ti', 'C', 'Mn', 'P', 'S', 'Si', 'Cu', 'Ni', 'Cr', 'Mo', 'V', 'Nb', 'Ti'].find(k => WORDS[k].test(t)); if (!f) return;
+    const n = numbersIn(t).find(x => x.dp > 0 && x.value > 0 && x.value < 5); if (n) rules.push({ kind: 'max', field: f, value: n.value, applies: 'all', line: l.line, text: t });
+  });
+  return { base_specs: base, rules, excluded: ctx.lines.filter(l => NEG.test(l.text) && REQ.test(l.text)).map(l => ({ line: l.line, why: 'The line says it no longer applies.' })) };
+}
+// The keyword reading as written, without the checks, for the comparison.
+function rawSet(plan) { return { base: [...new Set(plan.base_specs.map(b => b.spec))], rules: plan.rules.map((r, i) => { const x = Object.assign({}, r, { id: 'K' + (i + 1), source: 'buyer' }); if (x.field) { const n = x.text ? findNum(x.text, x.value) : null; x.dp = Math.max(n ? n.dp : 0, dpFor(x.field, x.value)); } x.label = checkLabel(x); return x; }) }; }
+
+// ---- Building the result ----
+function build(ctx, plan, source) {
+  const v = validate(ctx, plan);
+  const set = { base: v.base.map(b => b.spec), rules: v.rules };
+  const certs = ctx.certs.map(c => { const e = evaluate(c, set); const cl = evaluate(c, { base: 'claimed', rules: [] }); return { c, e, cl }; });
+  const kw = rawSet(readKeyword(ctx)); const kwv = ctx.certs.map(c => evaluate(c, kw));
+  // Per rule: which sample heats it applies to and fails, then boundary tests where no sample trips it.
+  const tests = [];
+  v.rules.forEach(r => {
+    const app = certs.filter(x => applies(r, x.c)); const fails = app.filter(x => x.e.fails.some(f => f.id === r.id));
+    r.tested = { applicable: app.length, fails: fails.length, boundary: 0 };
+    fails.forEach(x => tests.push({ case: x.c.cert_no + ' heat ' + x.c.heat, po: x.c.po, rule: r.id, kind: 'sample', input: x.e.fails.find(f => f.id === r.id).reason, expected: 'reject', qa: x.c.qa || '' }));
+    if (!fails.length) {
+      const host = app.find(x => x.e.verdict === 'accept'); if (!host) { r.tested.no_host = true; return; }
+      boundary(r).forEach(b => { const got = evaluate(host.c, set, b.ov); const hit = got.fails.some(f => f.id === r.id);
+        if ((b.expected === 'reject') === hit) { r.tested.boundary++; tests.push({ case: 'Boundary: ' + host.c.cert_no + ' with ' + b.note, po: host.c.po, rule: r.id, kind: 'boundary', input: b.note, expected: b.expected, qa: '' }); } });
+    }
+  });
+  const withQA = certs.filter(x => x.c.qa);
+  const score = (name, verdicts) => { const pick = withQA.map(x => ({ qa: x.c.qa, v: verdicts[x.c.i] }));
+    return { name, rejects: ctx.certs.filter(c => verdicts[c.i] === 'reject').length, of: ctx.certs.length, with_qa: pick.length, agree: pick.filter(p => p.qa === p.v).length, missed: pick.filter(p => p.qa === 'reject' && p.v === 'accept').length, false_rejects: pick.filter(p => p.qa === 'accept' && p.v === 'reject').length }; };
+  const compare = [score('The spec printed on each certificate', certs.map(x => x.cl.verdict)), score('Keyword reading of the purchase spec', kwv.map(x => x.verdict)), score(source === 'agent' ? 'The agent\'s reading' : source === 'sample' ? 'Checked reading' : 'Checked keyword reading', certs.map(x => x.e.verdict))];
+  // Line accounting.
+  const lines = ctx.lines.map(l => {
+    const rs = v.rules.filter(r => r.line === l.line).map(r => r.id).concat(v.base.filter(b => b.line === l.line).map(b => b.spec));
+    const ex = v.excluded.find(x => x.line === l.line), qs = v.questions.filter(q => q.line === l.line), req = REQ.test(l.text);
+    const status = rs.length ? 'encoded' : ex ? 'left out' : qs.length ? 'question' : req ? 'not covered' : 'information';
+    return { line: l.line, text: l.text, status, rules: rs, why: ex ? ex.why : '' };
+  });
+  const disagreements = certs.filter(x => x.c.qa && x.c.qa !== x.e.verdict).map(x => ({ cert: x.c.cert_no, heat: x.c.heat, po: x.c.po, qa: x.c.qa, rules: x.e.verdict, reasons: x.e.fails.map(f => f.reason) }));
+  const questions = v.questions.slice();
+  disagreements.forEach(d => questions.push({ question: d.qa === 'reject' ? 'Quality rejected heat ' + d.heat + ' (' + d.cert + ', order ' + d.po + '), and it passes every encoded rule. Which requirement did it fail?' : 'Quality accepted heat ' + d.heat + ' (' + d.cert + '), which fails: ' + d.reasons.join('; ') + '. Was it released on a deviation?', line: null, from: 'check' }));
+  const noOrder = ctx.certs.filter(c => !c.order).length; if (noOrder) questions.push({ question: noOrder + ' certificate' + (noOrder === 1 ? ' names an order' : 's name orders') + ' that the order list does not have, so sour service and low temperature rules could not be applied to them. Which orders are they?', line: null, from: 'check' });
+  const blockers = [];
+  const uncovered = lines.filter(l => l.status === 'not covered'); if (uncovered.length) blockers.push({ type: 'spec', text: 'Line' + (uncovered.length > 1 ? 's ' : ' ') + uncovered.map(l => l.line).join(', ') + (uncovered.length > 1 ? ' state requirements' : ' states a requirement') + ' that no rule, exclusion or question covers.', fix: 'Encode each one or ask the quality manager about it.' });
+  if (!v.base.length) blockers.push({ type: 'base', text: 'No base specification is set.', fix: 'Name the specification the pipe is bought to.' });
+  const nohost = v.rules.filter(r => r.tested.no_host); if (nohost.length) blockers.push({ type: 'samples', text: nohost.map(r => r.id).join(', ') + ' cannot be tested: no sample heat it applies to passes everything else.', fix: 'Ask for a certificate from an order the rule covers.' });
+  const call = blockers.length ? 'HOLD' : 'READY TO CONFIGURE';
+  const ag = compare[2], cl = compare[0];
+  const summary = call + ': ' + v.rules.length + ' buyer rule' + (v.rules.length === 1 ? '' : 's') + ' on top of ' + (v.base.map(b => b.name).join(' and ') || 'no base specification') + ', each tied to its line, and ' + tests.length + ' acceptance tests. On the ' + ag.with_qa + ' heats quality has already decided, the rules agree on ' + ag.agree + '; the spec printed on each certificate agrees on ' + cl.agree + '.' + (questions.length ? ' ' + questions.length + ' question' + (questions.length === 1 ? '' : 's') + ' to settle at kickoff.' : '');
+  return { source, note: '', call, blockers, summary, agent_summary: source === 'agent' ? v.summary : '',
+    base_specs: v.base, rules: v.rules, excluded: v.excluded, lines, compare, disagreements, questions, assumptions: v.assumptions, rejected: v.rejected, tests,
+    heats: certs.map((x, k) => ({ cert: x.c.cert_no, heat: x.c.heat, po: x.c.po, mill: x.c.mill, service: x.c.order ? x.c.order.service : '', temp_f: x.c.order ? x.c.order.temp_f : null, claimed: x.c.claimed, specs: x.e.specs, verdict: x.e.verdict, reasons: why(x.e.fails), printed_verdict: x.cl.verdict, printed_reasons: uniq(x.cl.fails.map(f => f.reason)), keyword_verdict: kwv[k].verdict, keyword_reasons: uniq(kwv[k].fails.map(f => f.reason)), qa: x.c.qa })),
+    keyword: kw.rules.map(r => ({ id: r.id, label: r.label, line: r.line })),
+    counts: { heats: ctx.certs.length, orders: Object.keys(ctx.orders).length, lines: ctx.lines.length, rules: v.rules.length, tests: tests.length } };
+}
+// Two boundary cases per rule: at the limit (accept) and one step past it (reject).
+function boundary(r) {
+  if (r.kind === 'max' || r.kind === 'min') { const step = Math.pow(10, -r.dp) * (r.kind === 'max' ? 1 : -1), over = +(r.value + step).toFixed(r.dp + 1), u = unitOf(r.field);
+    return [{ ov: { [r.field]: r.value }, note: lab(r.field) + ' at ' + fmt(r.value, r.dp) + u, expected: 'accept' }, { ov: { [r.field]: over }, note: lab(r.field) + ' at ' + fmt(over, r.dp) + u, expected: 'reject' }]; }
+  if (r.kind === 'hardness') { const sc = r.hrc != null ? 'HRC' : 'HV10', lim = r.hrc != null ? r.hrc : r.hv; return [{ ov: { hardness: lim, scale: sc }, note: 'hardness ' + lim + ' ' + sc, expected: 'accept' }, { ov: { hardness: lim + 1, scale: sc }, note: 'hardness ' + (lim + 1) + ' ' + sc, expected: 'reject' }]; }
+  if (r.kind === 'charpy') return [{ ov: { cvn_temp: r.temp_c, cvn_j: r.min_j }, note: r.min_j + ' J at ' + r.temp_c + ' C', expected: 'accept' }, { ov: { cvn_temp: r.temp_c, cvn_j: r.min_j - 1 }, note: (r.min_j - 1) + ' J at ' + r.temp_c + ' C', expected: 'reject' }];
+  if (r.kind === 'cert_type') return [{ ov: { cert_type: r.accepted[0] }, note: 'a type ' + r.accepted[0] + ' certificate', expected: 'accept' }, { ov: { cert_type: '2.2' === r.accepted[0] ? '2.1' : '2.2' }, note: 'a type ' + ('2.2' === r.accepted[0] ? '2.1' : '2.2') + ' certificate', expected: 'reject' }];
+  if (r.kind === 'approved_mills') return [{ ov: { mill: r.mills[0] }, note: 'mill ' + r.mills[0], expected: 'accept' }, { ov: { mill: 'Unlisted Mill' }, note: 'a mill not on the list', expected: 'reject' }];
+  return [];
+}
+function base(ctx) {
+  if (ctx.isSample) { const r = build(ctx, S.READING, 'sample'); r.note = 'No model is connected, so this shows a stored reading of the sample specification. It passed the same checks an agent reading must pass.'; return r; }
+  const r = build(ctx, readKeyword(ctx), 'rules'); r.note = 'No model is connected, so this is the keyword reading after the checks: rules from withdrawn, conditional or "where agreed" lines are dropped, so those lines need a person or the agent.'; return r;
+}
+const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+function testsCSV(r) { return 'case,po,rule,kind,input,expected,qa_disposition\n' + r.tests.map(t => [t.case, t.po, t.rule, t.kind, t.input, t.expected, t.qa].map(q).join(',')).join('\n') + '\n'; }
+function heatsCSV(r) { return 'cert,heat,po,mill,verdict,reasons,qa_disposition,printed_spec_verdict\n' + r.heats.map(h => [h.cert, h.heat, h.po, h.mill, h.verdict, h.reasons.join('; '), h.qa || '', h.printed_verdict].map(q).join(',')).join('\n') + '\n'; }
+function rulebook(r) { return JSON.stringify({ base_specifications: r.base_specs, rules: r.rules.map(x => { const o = Object.assign({}, x); delete o.tested; delete o.source; return o; }), left_out: r.excluded, open_questions: r.questions.map(x => x.question), rounding: 'Values are rounded to the decimals of the limit before comparing.', units: 'Strength converted to MPa at 1 ksi = 6.895 MPa.' }, null, 2); }
+
+module.exports = { parseCSV, numbersIn, findNum, round, prepare, metric, runCheck, evaluate, validate, readKeyword, build, base, boundary, testsCSV, heatsCSV, rulebook, specsIn, REQ };
+
+;return module.exports})();
+
+const D=DOMAIN,S=SAMPLE,$=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let api=((window.APP_CONFIG||{}).apiBase||'').replace(/\/$/,''),info=null,R=null;
+const inputs=()=>({spec:$('spec').value,orders:$('orders').value,certs:$('certs').value});
+function local(){const p=D.prepare(inputs());if(p.error){msg(p.error);return null}return D.base(p.ctx)}
+function msg(t){const m=$('amsg');m.textContent=t||'';m.style.display=t?'block':'none'}
+function modeText(r,model){return (r.source==='agent'?'The agent read the specification'+(model?' ('+model+')':'')+'. ':'')+(r.note||'')}
+const sm=x=>'<span class="m">'+x+'</span>';
+const vb=v=>v?'<span class="v '+(v==='reject'?'r':'')+'">'+v+'</span>':'<span class="v g">none</span>';
+function paint(r,mode){R=r;const ag=r.compare[2],cl=r.compare[0];
+ $('nums').innerHTML=[[r.rules.length,'buyer rules, each tied to a line',''],[r.tests.length,'acceptance tests',''],[ag.agree+' / '+ag.with_qa,'agree with quality’s calls',''],[cl.missed,'rejects the printed spec misses',cl.missed?'r':'']].map(x=>'<div><b class="'+x[2]+'">'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ $('gate').innerHTML='<span class="call '+(r.call==='HOLD'?'':'go')+'">'+r.call+'</span><p>'+esc(r.summary)+(r.blockers.length?'<span class="fix" style="display:block;margin-top:6px">'+r.blockers.map(b=>'<b>'+esc(b.type)+':</b> '+esc(b.text)+' '+sm(esc(b.fix))).join('<br>')+'</span>':'')+(r.agent_summary?' '+sm('Agent: '+esc(r.agent_summary)):'')+'</p>';
+ $('cmp').innerHTML='<thead><tr><th>Reading</th><th class="n">Rejects</th><th class="n">Agrees</th><th class="n">Misses a reject</th><th class="n">Rejects a good heat</th></tr></thead><tbody>'+r.compare.map((c,i)=>'<tr class="'+(i===2?'tot':'')+'"><td>'+esc(c.name)+'</td><td class="n">'+c.rejects+' / '+c.of+'</td><td class="n">'+c.agree+' / '+c.with_qa+'</td><td class="n">'+c.missed+'</td><td class="n">'+c.false_rejects+'</td></tr>').join('')+'</tbody>';
+ const kw=r.compare[1],qaRej=r.heats.filter(h=>h.qa==='reject').length;
+ $('hook').innerHTML=ag.with_qa?'Quality rejected '+qaRej+' of '+ag.with_qa+' heats. Checked only against the spec printed on each certificate, <b>'+cl.missed+' of those rejects pass</b>. A keyword reading of the purchase spec catches them but also rejects '+kw.false_rejects+' good heats, because it cannot tell a withdrawn, conditional or order-specific limit from a firm one. The checked rules agree with quality on '+ag.agree+' of '+ag.with_qa+(r.disagreements.length?'; the '+(r.disagreements.length===1?'one heat they differ on is':r.disagreements.length+' they differ on are')+' in Settle at kickoff.':'.'):'No quality calls in the certificates, so there is nothing to score against.';
+ $('rules').innerHTML='<thead><tr><th>Rule</th><th>Applies to</th><th>Tested by</th></tr></thead><tbody>'+r.base_specs.map(b=>'<tr><td>'+esc(b.name)+sm('base, line '+b.line)+'</td><td>every order unless it names one spec</td><td class="why">the full base specification</td></tr>').join('')+r.rules.map(x=>'<tr><td><span class="tag">'+x.id+'</span>'+esc(x.label)+sm('line '+x.line)+'</td><td>'+esc(x.applies_label)+sm(x.tested.applicable+' heats')+'</td><td class="why">'+(x.tested.fails?x.tested.fails+' sample heat'+(x.tested.fails===1?'':'s')+' it rejects':'')+(x.tested.boundary?(x.tested.fails?' and ':'')+x.tested.boundary+' boundary cases':'')+(x.tested.no_host?'<span class="fix">no sample to test on</span>':'')+'</td></tr>').join('')+'</tbody>';
+ const hs=r.heats.slice().sort((a,b)=>((b.qa&&b.qa!==b.verdict)-(a.qa&&a.qa!==a.verdict))||((b.verdict==='reject')-(a.verdict==='reject')));
+ $('heats').innerHTML='<thead><tr><th>Heat</th><th>Rules</th><th>Why</th><th>Quality</th><th>Printed spec</th></tr></thead><tbody>'+hs.map(h=>'<tr class="'+(h.qa&&h.qa!==h.verdict?'dis':'')+'"><td>'+esc(h.heat)+sm(esc(h.cert))+'<span class="fix">'+esc(h.po)+' '+esc(h.service)+(h.temp_f!=null?', '+h.temp_f+' F':'')+', '+esc(h.mill)+'</span></td><td>'+vb(h.verdict)+'</td><td class="why">'+esc(h.reasons.join('; '))+'</td><td>'+vb(h.qa)+'</td><td>'+vb(h.printed_verdict)+'</td></tr>').join('')+'</tbody>';
+ $('lines').innerHTML='<thead><tr><th>Line</th><th>How it was used</th></tr></thead><tbody>'+r.lines.map(l=>'<tr><td><span class="ln">'+l.line+'</span> '+esc(l.text)+'</td><td class="why">'+(l.status==='not covered'?'<span class="st b">not covered</span>':esc(l.status))+(l.rules.length?sm(esc(l.rules.join(', '))):'')+(l.why?'<span class="fix">'+esc(l.why)+'</span>':'')+'</td></tr>').join('')+'</tbody>';
+ $('qs').innerHTML=r.questions.map(q=>'<li>'+esc(q.question)+(q.line?sm('line '+q.line):'')+'</li>').join('')||'<li>No questions.</li>';
+ const nb=r.tests.filter(t=>t.kind==='boundary').length;$('tsum').textContent=r.tests.length+' tests: '+(r.tests.length-nb)+' sample heats each rule rejects, and '+nb+' boundary cases code wrote and ran for rules no sample trips.';
+ $('tests').innerHTML=r.tests.slice(0,8).map(t=>'<li><span class="tag">'+t.rule+'</span>'+esc(t.case)+': '+esc(t.expected)+(t.kind==='sample'?sm(esc(t.input)):'')+'</li>').join('')+(r.tests.length>8?'<li>'+(r.tests.length-8)+' more in the CSV</li>':'');
+ $('rej').innerHTML=r.rejected.map(x=>'<li>'+esc(x.what)+sm(esc(x.why))+'</li>').join('')||'<li>Nothing rejected.</li>';
+ $('mode').textContent=mode||modeText(r)}
+const save=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('dlrb').onclick=()=>save('rulebook.json',D.rulebook(R),'application/json');$('dlt').onclick=()=>save('acceptance-tests.csv',D.testsCSV(R),'text/csv');$('dlh').onclick=()=>save('heat-calls.csv',D.heatsCSV(R),'text/csv');
+$('cpq').onclick=e=>navigator.clipboard.writeText(R.questions.map((q,i)=>(i+1)+'. '+q.question).join('\n')).then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy questions',1200)});
+$('reset').onclick=()=>{$('spec').value=S.SPEC;$('orders').value=S.ORDERS;$('certs').value=S.CERTS;msg('');$('steps').innerHTML='';const r=local();if(r)paint(r)};
+async function ping(){if(!api&&location.protocol==='file:')return;try{const r=await fetch(api+'/api/agent');info=r.ok?await r.json():null}catch(e){info=null}
+ $('code').style.display=info&&info.enabled&&info.needsCode?'block':'none';$('run').textContent=info&&info.enabled?'Run with the agent':'Run the checks';if(info&&info.enabled)$('mode').textContent='Agent ready: '+info.provider+' / '+info.model+'.'}
+$('conbtn').onclick=()=>{api=$('apiurl').value.trim().replace(/\/$/,'');ping()};
+$('run').onclick=async()=>{msg('');const r0=local();if(!r0)return;if(!(info&&info.enabled)){paint(r0);return}
+ const b=$('run');b.disabled=true;$('steps').innerHTML='<li>The agent is reading the specification, the orders and the certificates</li>';
+ try{const res=await fetch(api+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign(inputs(),{code:$('code').value}))});const j=await res.json();
+  if(!res.ok){msg(j.error||('The server answered '+res.status));$('steps').innerHTML='';return}
+  if(j.error)msg('The agent failed ('+j.error+'), so this is the result without it.');
+  $('steps').innerHTML=(j.trace||[]).map(t=>'<li>'+esc(t.note)+'</li>').join('');paint(j.result,modeText(j.result,j.model))}
+ catch(e){msg('Could not reach the backend: '+e.message);$('steps').innerHTML=''}finally{b.disabled=false}};
+$('spec').value=S.SPEC;$('orders').value=S.ORDERS;$('certs').value=S.CERTS;paint(local());ping();
+</script></div></body></html>

@@ -1,0 +1,16 @@
+Purchase specification PS-014 revision 6 for seamless line pipe and process pipe, effective 2026-09-01. It covers every purchase order placed with a mill.
+Pipe is ordered dual certified to ASTM A106 Grade B and API 5L PSL2 X52 unless the order says otherwise, and every heat must meet both.
+Carbon equivalent CE(IIW) shall not exceed 0.40 on the heat analysis.
+Carbon shall not exceed 0.22% on the heat analysis.
+The yield to tensile ratio shall not exceed 0.90.
+Niobium plus vanadium plus titanium shall not exceed 0.15% combined.
+On orders marked sour service, hardness shall not exceed 22 HRC (250 HV10) anywhere tested, per NACE MR0175 / ISO 15156-2.
+On orders marked sour service, sulfur shall not exceed 0.008%.
+On orders with a design minimum temperature below -20 F, Charpy impact tests are required at -50 F (-46 C) with a minimum average of 27 J, full size.
+Certificates must be EN 10204 type 3.1 or 3.2. Type 2.2 certificates are not accepted.
+Pipe is accepted only from mills on the approved list: Calder Seamless, Gulfmark Tube, Brightwater Pipe Works, Northline Steel.
+The 0.20% maximum on copper in revision 5 was withdrawn in revision 6 and no longer applies.
+A phosphorus maximum of 0.020% may be applied where agreed with the mill at order entry.
+Mills may report strength in ksi or MPa; 1 ksi = 6.895 MPa.
+Elongation and hydrostatic testing follow the base specification, with no additional requirement.
+Send questions on this specification to the quality manager.
